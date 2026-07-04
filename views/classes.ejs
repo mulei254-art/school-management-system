@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Classes Management</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>🎓 SMS</h2>
+
+        <ul>
+
+            <li><a href="/">🏠 Dashboard</a></li>
+
+            <li><a href="/">👨‍🎓 Students</a></li>
+
+            <li><a href="/teachers">👨‍🏫 Teachers</a></li>
+
+            <li><a href="/classes">🏫 Classes</a></li>
+
+            <li><a href="/profile">👤 Profile</a></li>
+
+            <li><a href="/logout">🚪 Logout</a></li>
+
+        </ul>
+        <li><a href="/assign-teacher">📌 Assign Teacher</a></li>
+        <li><a href="/assign-student">👨‍🎓 Assign Student</a></li>
+
+    </div>
+
+    <!-- Main -->
+
+    <div class="main-content">
+
+        <h1>🏫 Classes Management</h1>
+
+        <div class="card">
+
+            <h2>Add Class</h2>
+
+            <form action="/add-class" method="POST">
+
+                <input
+                    type="text"
+                    name="class_name"
+                    placeholder="Class Name"
+                    required>
+
+                <button type="submit">
+
+                    ➕ Add Class
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <br>
+
+        <div class="card">
+
+            <h2>Available Classes</h2>
+
+            <table>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Class Name</th>
+
+                    <th>Class Teacher</th>
+
+                </tr>
+
+                <% classes.forEach(function(classItem){ %>
+
+                <tr>
+
+                    <td><%= classItem.id %></td>
+
+                    <td><%= classItem.class_name %></td>
+
+                    <td>
+
+                        <% if(classItem.class_teacher){ %>
+
+                            <%= classItem.class_teacher %>
+
+                        <% } else { %>
+
+                            Not Assigned
+
+                        <% } %>
+
+                    </td>
+
+                </tr>
+
+                <% }) %>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

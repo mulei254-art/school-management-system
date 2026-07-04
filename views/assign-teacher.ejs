@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <title>Assign Teacher</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>🎓 SMS</h2>
+
+        <ul>
+
+            <li><a href="/">🏠 Dashboard</a></li>
+            <li><a href="/teachers">👨‍🏫 Teachers</a></li>
+            <li><a href="/classes">🏫 Classes</a></li>
+            <li><a href="/assign-teacher">📌 Assign Teacher</a></li>
+            <li><a href="/profile">👤 Profile</a></li>
+            <li><a href="/logout">🚪 Logout</a></li>
+
+        </ul>
+        <li><a href="/assign-teacher">📌 Assign Teacher</a>
+        </li>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <h1>Assign Teacher to Class</h1>
+
+        <div class="card">
+
+            <form action="/assign-teacher" method="POST">
+
+                <label>Select Teacher</label>
+
+                <select name="teacher_id" required>
+
+                    <option value="">Choose Teacher</option>
+
+                    <% teachers.forEach(function(teacher){ %>
+
+                        <option value="<%= teacher.id %>">
+
+                            <%= teacher.fullname %> - <%= teacher.subject %>
+
+                        </option>
+
+                    <% }) %>
+
+                </select>
+
+                <br><br>
+
+                <label>Select Class</label>
+
+                <select name="class_id" required>
+
+                    <option value="">Choose Class</option>
+
+                    <% classes.forEach(function(classItem){ %>
+
+                        <option value="<%= classItem.id %>">
+
+                            <%= classItem.class_name %>
+
+                        </option>
+
+                    <% }) %>
+
+                </select>
+
+                <br><br>
+
+                <button type="submit">
+
+                    ✅ Assign Teacher
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

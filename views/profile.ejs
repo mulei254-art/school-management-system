@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Profile</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="login-container">
+
+    <div class="login-box">
+
+        <h1>👤 Admin Profile</h1>
+
+        <h2>Update Account Details</h2>
+
+        <form action="/update-profile" method="POST">
+
+            <input
+                type="text"
+                name="username"
+                value="<%= admin.username %>"
+                required>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="New Password"
+                required>
+
+            <label class="show-password">
+
+                <input
+                    type="checkbox"
+                    onclick="togglePassword()">
+
+                Show Password
+
+            </label>
+
+            <button type="submit">
+                Update Profile
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="/" class="back-btn">
+            ⬅ Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+function togglePassword(){
+
+    const password =
+        document.getElementById('password');
+
+    if(password.type === 'password'){
+
+        password.type = 'text';
+
+    }else{
+
+        password.type = 'password';
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

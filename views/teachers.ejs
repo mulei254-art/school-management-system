@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Management</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>🎓 SMS</h2>
+
+        <ul>
+            <li><a href="/">🏠 Dashboard</a></li>
+            <li><a href="/">👨‍🎓 Students</a></li>
+            <li><a href="/teachers">👨‍🏫 Teachers</a></li>
+            <li><a href="#">📅 Attendance</a></li>
+            <li><a href="#">📝 Results</a></li>
+            <li><a href="/profile">👤 Profile</a></li>
+            <li><a href="/logout">🚪 Logout</a></li>
+        </ul>
+        <li><a href="/classes">🏫 Classes</a></li>
+        <li><a href="/assign-student">👨‍🎓 Assign Student</a></li>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <h1>👨‍🏫 Teacher Management</h1>
+
+        <div class="card">
+
+            <h2>Add Teacher</h2>
+
+            <form action="/add-teacher" method="POST">
+
+                <input
+                    type="text"
+                    name="fullname"
+                    placeholder="Full Name"
+                    required>
+
+                <input
+                    type="text"
+                    name="employee_no"
+                    placeholder="Employee Number"
+                    required>
+
+                <input
+                    type="text"
+                    name="subject"
+                    placeholder="Subject"
+                    required>
+
+                <select name="gender">
+
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+
+                </select>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Username"
+                    required>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Password"
+                    required>
+
+                <button type="submit">
+                    ➕ Add Teacher
+                </button>
+
+            </form>
+
+        </div>
+
+        <br>
+
+        <div class="card">
+
+            <h2>Teachers List</h2>
+
+            <table>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Employee No</th>
+                    <th>Subject</th>
+                    <th>Gender</th>
+                    <th>Username</th>
+
+                </tr>
+
+                <% teachers.forEach(function(teacher){ %>
+
+                <tr>
+
+                    <td><%= teacher.id %></td>
+                    <td><%= teacher.fullname %></td>
+                    <td><%= teacher.employee_no %></td>
+                    <td><%= teacher.subject %></td>
+                    <td><%= teacher.gender %></td>
+                    <td><%= teacher.username %></td>
+
+                </tr>
+
+                <% }) %>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

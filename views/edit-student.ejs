@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <h1>✏️ Edit Student</h1>
+
+    <div class="container">
+
+        <div class="form-section">
+
+            <form action="/update-student/<%= student.id %>" method="POST">
+
+                <input
+                    type="text"
+                    name="fullname"
+                    value="<%= student.fullname %>"
+                    required>
+
+                <input
+                    type="text"
+                    name="admission_no"
+                    value="<%= student.admission_no %>"
+                    required>
+
+                <input
+                    type="text"
+                    name="class_name"
+                    value="<%= student.class_name %>"
+                    required>
+
+                <select name="gender">
+
+                    <option
+                        value="Male"
+                        <%= student.gender === 'Male' ? 'selected' : '' %>>
+                        Male
+                    </option>
+
+                    <option
+                        value="Female"
+                        <%= student.gender === 'Female' ? 'selected' : '' %>>
+                        Female
+                    </option>
+
+                </select>
+
+                <button type="submit">
+                    Update Student
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

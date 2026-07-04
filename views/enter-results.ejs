@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Enter Results</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>👨‍🏫 Teacher Panel</h2>
+
+        <ul>
+
+            <li><a href="/teacher-dashboard">🏠 Dashboard</a></li>
+
+            <li><a href="/enter-results">📝 Enter Results</a></li>
+
+            <li><a href="#">📅 Attendance</a></li>
+
+            <li><a href="/teacher-logout">🚪 Logout</a></li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <h1>📝 Enter Student Results</h1>
+
+        <div class="card">
+
+            <h2>Teacher Information</h2>
+
+            <p><strong>Name:</strong> <%= teacher.fullname %></p>
+
+            <p><strong>Subject:</strong> <%= teacher.subject %></p>
+
+            <p><strong>Assigned Class:</strong> <%= classData.class_name %></p>
+
+        </div>
+
+        <br>
+
+        <div class="card">
+
+            <h2>Students in <%= classData.class_name %></h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+                        <th>Student Name</th>
+                        <th>Admission No</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                <% students.forEach(function(student,index){ %>
+
+                    <tr>
+
+                        <td><%= index + 1 %></td>
+
+                        <td><%= student.fullname %></td>
+
+                        <td><%= student.admission_no %></td>
+
+                        <td>
+
+                            <a href="/add-result/<%= student.id %>">
+
+                                ➕ Enter Marks
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                <% }) %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

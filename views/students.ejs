@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Management System</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <!-- Sidebar -->
+<!-- Sidebar -->
+<div class="sidebar">
+
+    <h2>🎓 SMS</h2>
+
+    <ul>
+        <li><a href="/">📊 Dashboard</a></li>
+        <li><a href="/">👨‍🎓 Students</a></li>
+        <li><a href="#">👨‍🏫 Teachers</a></li>
+        <li><a href="#">📅 Attendance</a></li>
+        <li><a href="#">📝 Results</a></li>
+        <li><a href="#">⚙️ Settings</a></li>
+
+        <li>
+            <a href="/profile">
+                👤 Profile
+            </a>
+        </li>
+        <li><a href="/classes">🏫 Classes</a></li>
+
+        <li>
+            <li><a href="/assign-teacher">📌 Assign Teacher</a></li>
+            <li><a href="/assign-student">👨‍🎓 Assign Student</a></li>
+            
+            <a href="/logout">
+                🚪 Logout
+            </a>
+        </li>
+        <li><a href="/teachers">
+            👨‍🏫 Teachers</a></li>
+
+    </ul>
+
+</div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <h1>🎓 School Management System</h1>
+
+        <!-- Dashboard Cards -->
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>Total Students</h3>
+                <h2><%= totalStudents %></h2>
+            </div>
+
+            <div class="card">
+                <h3>Male Students</h3>
+                <h2><%= maleStudents %></h2>
+            </div>
+
+            <div class="card">
+                <h3>Female Students</h3>
+                <h2><%= femaleStudents %></h2>
+            </div>
+
+        </div>
+
+        <!-- Add Student Form -->
+        <div class="form-section">
+
+            <h2>Add Student</h2>
+
+            <form action="/add-student" method="POST">
+
+                <input
+                    type="text"
+                    name="fullname"
+                    placeholder="Full Name"
+                    required>
+
+                <input
+                    type="text"
+                    name="admission_no"
+                    placeholder="Admission Number"
+                    required>
+
+                <input
+                    type="text"
+                    name="class_name"
+                    placeholder="Class"
+                    required>
+
+                <select name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                </select>
+
+                <button type="submit">
+                    Add Student
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Students Table -->
+        <div class="table-section">
+
+            <h2>Students List</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Admission No</th>
+                        <th>Class</th>
+                        <th>Gender</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% students.forEach(student => { %>
+
+                    <tr>
+
+                        <td><%= student.id %></td>
+                        <td><%= student.fullname %></td>
+                        <td><%= student.admission_no %></td>
+                        <td><%= student.class_name %></td>
+                        <td><%= student.gender %></td>
+
+                        <td>
+
+                            <a
+                                href="/edit-student/<%= student.id %>"
+                                class="edit-btn">
+                                Edit
+                            </a>
+
+                            <a
+                                href="/delete-student/<%= student.id %>"
+                                onclick="return confirm('Delete this student?')"
+                                class="delete-btn">
+                                Delete
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    <% }) %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

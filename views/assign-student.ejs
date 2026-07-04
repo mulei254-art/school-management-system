@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Assign Students</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>🎓 SMS</h2>
+
+        <ul>
+
+            <li><a href="/">🏠 Dashboard</a></li>
+            <li><a href="/teachers">👨‍🏫 Teachers</a></li>
+            <li><a href="/classes">🏫 Classes</a></li>
+            <li><a href="/assign-teacher">📌 Assign Teacher</a></li>
+            <li><a href="/assign-student">👨‍🎓 Assign Student</a></li>
+            <li><a href="/profile">👤 Profile</a></li>
+            <li><a href="/logout">🚪 Logout</a></li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <h1>👨‍🎓 Assign Student to Class</h1>
+
+        <div class="card">
+
+            <form action="/assign-student" method="POST">
+
+                <label>Select Student</label>
+
+                <select name="student_id" required>
+
+                    <option value="">Choose Student</option>
+
+                    <% students.forEach(function(student){ %>
+
+                        <option value="<%= student.id %>">
+
+                            <%= student.fullname %> (<%= student.admission_no %>)
+
+                        </option>
+
+                    <% }) %>
+
+                </select>
+
+                <br><br>
+
+                <label>Select Class</label>
+
+                <select name="class_id" required>
+
+                    <option value="">Choose Class</option>
+
+                    <% classes.forEach(function(classItem){ %>
+
+                        <option value="<%= classItem.id %>">
+
+                            <%= classItem.class_name %>
+
+                        </option>
+
+                    <% }) %>
+
+                </select>
+
+                <br><br>
+
+                <button type="submit">
+
+                    ✅ Assign Student
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <br>
+
+        <div class="card">
+
+            <h2>Assigned Students</h2>
+
+            <table border="1" width="100%" cellpadding="10">
+
+                <tr>
+
+                    <th>Name</th>
+                    <th>Admission No</th>
+                    <th>Assigned Class</th>
+
+                </tr>
+
+                <% students.forEach(function(student){ %>
+
+                    <tr>
+
+                        <td><%= student.fullname %></td>
+
+                        <td><%= student.admission_no %></td>
+
+                        <td>
+
+                            <% 
+                            const cls = classes.find(c => c.id == student.class_id);
+                            %>
+
+                            <%= cls ? cls.class_name : "Not Assigned" %>
+
+                        </td>
+
+                    </tr>
+
+                <% }) %>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Teacher Dashboard</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>👨‍🏫 Teacher</h2>
+
+        <ul>
+
+            <li><a href="/teacher-dashboard">🏠 Dashboard</a></li>
+
+            <li><a href="/enter-results">📝 Enter Results</a></li>
+
+            <li><a href="#">📅 Attendance</a></li>
+
+            <li><a href="/teacher-logout">🚪 Logout</a></li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <h1>Welcome, <%= teacher.fullname %></h1>
+
+        <div class="card">
+
+            <h2>Teacher Information</h2>
+
+            <p><strong>Employee No:</strong> <%= teacher.employee_no %></p>
+
+            <p><strong>Subject:</strong> <%= teacher.subject %></p>
+
+            <p><strong>Status:</strong> Active</p>
+
+        </div>
+
+        <br>
+
+        <% if(classData){ %>
+
+        <div class="card">
+
+            <h2>Assigned Class</h2>
+
+            <h3><%= classData.class_name %></h3>
+
+        </div>
+
+        <br>
+
+        <div class="card">
+
+            <h2>Students in <%= classData.class_name %></h2>
+
+            <table>
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>Name</th>
+
+                    <th>Admission No</th>
+
+                    <th>Gender</th>
+
+                </tr>
+
+                <% students.forEach(function(student,index){ %>
+
+                <tr>
+
+                    <td><%= index+1 %></td>
+
+                    <td><%= student.fullname %></td>
+
+                    <td><%= student.admission_no %></td>
+
+                    <td><%= student.gender %></td>
+
+                </tr>
+
+                <% }) %>
+
+            </table>
+
+            <br>
+
+            <h3>Total Students: <%= students.length %></h3>
+
+        </div>
+
+        <% } else { %>
+
+        <div class="card">
+
+            <h2>No Class Assigned</h2>
+
+            <p>Please contact the administrator.</p>
+
+        </div>
+
+        <% } %>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
